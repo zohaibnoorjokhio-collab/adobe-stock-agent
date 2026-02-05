@@ -15,8 +15,10 @@ This lightweight app creates an Adobe Stock-ready CSV row from a single image up
    ```
 2. Open `http://localhost:3000` in a browser.
 3. Upload an image and fill in the metadata fields.
-4. (Optional) Enable the external API toggle, add an API URL that returns JSON (`title`, `keywords`, `category`), and fetch metadata.
+4. (Optional) Enable the external API toggle, confirm the API key, add an API URL that returns JSON (`title`, `keywords`, `category`), and fetch metadata.
 5. Generate and download the CSV file.
+
+The API key field is prefilled with the provided token and can be replaced if needed.
 
 ## External API Response Example
 ```json

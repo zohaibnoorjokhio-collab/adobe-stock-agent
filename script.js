@@ -7,11 +7,13 @@ const downloadLink = document.getElementById("downloadLink");
 const clearButton = document.getElementById("clearForm");
 const apiToggle = document.getElementById("apiToggle");
 const apiFields = document.getElementById("apiFields");
+const apiKey = document.getElementById("apiKey");
 const apiUrl = document.getElementById("apiUrl");
 const fetchApiButton = document.getElementById("fetchApi");
 const apiStatus = document.getElementById("apiStatus");
 
 const defaultFilename = "untitled.jpg";
+const defaultApiKey = "ak_2pP9v41e91e22oC4XF4Gt8HC20f4r";
 
 const sanitizeValue = (value) =>
   `"${String(value ?? "").replace(/"/g, '""')}"`;
@@ -86,6 +88,7 @@ const handleClear = () => {
 
 const fetchMetadata = async () => {
   const url = apiUrl.value.trim();
+  const token = apiKey.value.trim();
 
   if (!url) {
     setStatus("Please enter an API URL.");
@@ -95,7 +98,11 @@ const fetchMetadata = async () => {
   setStatus("Fetching metadata...");
 
   try {
-    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    const headers = { Accept: "application/json" };
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+    const response = await fetch(url, { headers });
 
     if (!response.ok) {
       throw new Error(`Request failed with status ${response.status}`);
@@ -124,3 +131,4 @@ generateButton.addEventListener("click", handleGenerate);
 clearButton.addEventListener("click", handleClear);
 
 updateApiFields();
+apiKey.value = defaultApiKey;
