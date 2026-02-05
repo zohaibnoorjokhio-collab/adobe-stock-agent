@@ -1,0 +1,10 @@
+{
+  "name": "adobe-stock-csv-generator",
+  "version": "1.0.0",
+  "description": "Static Adobe Stock CSV generator app",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
