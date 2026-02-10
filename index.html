@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adobe Stock CSV Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Adobe Stock CSV Generator</h1>
+        <p>
+          Upload an image, enter metadata, and download a CSV that matches Adobe
+          Stock requirements.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>1) Upload Image</h2>
+        <label class="field">
+          <span>Image file</span>
+          <input type="file" id="imageFile" accept="image/*" />
+        </label>
+        <p class="helper">Filename is used as the CSV filename column.</p>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>2) Metadata</h2>
+          <button type="button" id="clearForm" class="ghost">Clear</button>
+        </div>
+
+        <label class="field">
+          <span>Title</span>
+          <input type="text" id="titleInput" placeholder="Enter a descriptive title" />
+        </label>
+
+        <label class="field">
+          <span>Keywords (comma separated)</span>
+          <input
+            type="text"
+            id="keywordsInput"
+            placeholder="e.g. sunset, ocean, travel"
+          />
+        </label>
+
+        <label class="field">
+          <span>Category</span>
+          <select id="categoryInput">
+            <option value="">Select a category</option>
+            <option>Animals</option>
+            <option>Buildings and Architecture</option>
+            <option>Business</option>
+            <option>Drinks</option>
+            <option>Education</option>
+            <option>Food</option>
+            <option>Healthcare/Medical</option>
+            <option>Holidays</option>
+            <option>Industrial</option>
+            <option>Nature</option>
+            <option>People</option>
+            <option>Sports</option>
+            <option>Technology</option>
+            <option>Transportation</option>
+            <option>Travel</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>3) Optional External API</h2>
+        <p class="helper">
+          Provide an API endpoint that returns JSON with <code>title</code>,
+          <code>keywords</code>, and <code>category</code>. Keywords may be an
+          array or comma-separated string.
+        </p>
+        <label class="field checkbox">
+          <input type="checkbox" id="apiToggle" />
+          <span>Enable external API integration</span>
+        </label>
+        <div class="api-fields" id="apiFields">
+          <label class="field">
+            <span>API Key</span>
+            <input
+              type="text"
+              id="apiKey"
+              placeholder="Enter your API key"
+            />
+          </label>
+          <label class="field">
+            <span>API URL</span>
+            <input
+              type="url"
+              id="apiUrl"
+              placeholder="https://example.com/metadata"
+            />
+          </label>
+          <button type="button" id="fetchApi" class="secondary">
+            Fetch metadata
+          </button>
+          <p class="helper" id="apiStatus"></p>
+        </div>
+      </section>
+
+      <section class="card actions">
+        <button type="button" id="generateCsv">Generate CSV</button>
+        <a id="downloadLink" class="hidden" download="adobe_stock.csv">
+          Download CSV
+        </a>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
